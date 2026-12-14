@@ -2,7 +2,9 @@ community:
   enabled: true
   buildNumber: "26.12.0.136340"
 
-replicaCount: 1
+# Temporarily scale to zero to remove the old unschedulable StatefulSet pod.
+# Restore one replica after Argo confirms it has been removed; the separate PVC stays intact.
+replicaCount: 0
 deploymentType: StatefulSet
 
 service:
