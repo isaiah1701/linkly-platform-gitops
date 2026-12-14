@@ -2,9 +2,7 @@ community:
   enabled: true
   buildNumber: "26.12.0.136340"
 
-# Remove the stale pod so the StatefulSet recreates it with the current config.
-# Restore one replica after Argo confirms deletion; the standalone PVC is retained.
-replicaCount: 0
+replicaCount: 1
 deploymentType: StatefulSet
 
 service:
