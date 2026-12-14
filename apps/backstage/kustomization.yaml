@@ -4,6 +4,7 @@ resources:
   - external-secret.yaml
   - middleware.yaml
   - network-policy.yaml
+  - oauth2-proxy.yaml
   - serviceaccount.yaml
   - service.yaml
   - deployment.yaml
