@@ -93,7 +93,7 @@ spec:
       volumes:
         - name: init
           secret:
-            name: linkly-postgres-init
+            secretName: linkly-postgres-init
             defaultMode: 0555
         - name: tmp
           emptyDir: {}
