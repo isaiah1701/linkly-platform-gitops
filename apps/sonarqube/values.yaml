@@ -47,6 +47,12 @@ networkPolicy:
         kubernetes.io/metadata.name: traefik
 
 sonarProperties:
+  # Keep the single-node Community instance within the existing three-node
+  # t3.medium cluster. This is for the small project workload; raise the heaps
+  # and pod memory together before running larger analyses.
+  sonar.web.javaOpts: "-Xms256m -Xmx512m"
+  sonar.ce.javaOpts: "-Xms256m -Xmx512m"
+  sonar.search.javaOpts: "-Xms512m -Xmx1g"
   sonar.web.sso.enable: "true"
   sonar.web.sso.loginheader: X-Auth-Request-Preferred-Username
   sonar.web.sso.nameheader: X-Auth-Request-Preferred-Username
@@ -55,7 +61,7 @@ sonarProperties:
 resources:
   requests:
     cpu: 500m
-    memory: 3Gi
+    memory: 2500Mi
   limits:
     cpu: 2
-    memory: 4Gi
+    memory: 3Gi
