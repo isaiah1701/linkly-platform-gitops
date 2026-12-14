@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: linkly-postgres
+  namespace: platform
+spec:
+  serviceName: linkly-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: linkly-postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: linkly-postgres
+    spec:
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: platformadmin
+            - name: POSTGRES_DB
+              value: postgres
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: linkly-postgres-credentials
+                  key: postgres-password
+            - name: BACKSTAGE_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: linkly-postgres-credentials
+                  key: backstage-password
+            - name: SONAR_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: linkly-postgres-credentials
+                  key: sonar-password
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          startupProbe:
+            exec:
+              command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d postgres']
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            exec:
+              command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d postgres']
+            periodSeconds: 10
+          livenessProbe:
+            exec:
+              command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d postgres']
+            periodSeconds: 20
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d/10-create-databases.sh
+              subPath: 10-create-databases.sh
+              readOnly: true
+      volumes:
+        - name: init
+          configMap:
+            name: linkly-postgres-init
+            defaultMode: 0555
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: linkly-gp3
+        resources:
+          requests:
+            storage: 20Gi

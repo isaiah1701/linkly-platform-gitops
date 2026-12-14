@@ -1,0 +1,19 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sonar-basic-auth
+  namespace: sonarqube
+spec:
+  basicAuth:
+    secret: portal-auth
+    removeHeader: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sonar-protection
+  namespace: sonarqube
+spec:
+  chain:
+    middlewares:
+      - name: sonar-basic-auth

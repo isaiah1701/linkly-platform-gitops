@@ -1,0 +1,48 @@
+community:
+  enabled: true
+  buildNumber: "26.12.0.136340"
+
+replicaCount: 1
+deploymentType: StatefulSet
+
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: true
+  hosts:
+    - name: sonarqube.depl0y.site
+      path: /
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.middlewares: sonarqube-sonar-protection@kubernetescrd
+  tls:
+    - hosts:
+        - sonarqube.depl0y.site
+      secretName: sonarqube-tls
+
+monitoringPasscodeSecretName: sonarqube-monitoring
+monitoringPasscodeSecretKey: passcode
+
+persistence:
+  enabled: true
+  storageClass: linkly-gp3
+  accessMode: ReadWriteOnce
+  size: 10Gi
+
+jdbcOverwrite:
+  enabled: true
+  jdbcUrl: jdbc:postgresql://linkly-postgres.platform.svc.cluster.local:5432/sonarqube
+  jdbcUsername: sonar
+  jdbcSecretName: sonarqube-jdbc
+  jdbcSecretPasswordKey: password
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 3Gi
+  limits:
+    cpu: 2
+    memory: 4Gi
