@@ -18,21 +18,21 @@ spec:
       serviceAccountName: backstage
       securityContext:
         runAsNonRoot: true
-        runAsUser: 10001
-        runAsGroup: 10001
-        fsGroup: 10001
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: backstage
-          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage:__IMAGE_TAG__
+          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage:c295cc8013dea4769864870db828c5965de2c0ef
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             runAsNonRoot: true
-            runAsUser: 10001
-            runAsGroup: 10001
+            runAsUser: 1000
+            runAsGroup: 1000
             capabilities:
               drop: [ALL]
           ports:
