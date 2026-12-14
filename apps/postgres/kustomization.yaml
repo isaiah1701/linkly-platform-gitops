@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - storageclass.yaml
   - external-secret.yaml
-  - init-configmap.yaml
+  - init-secret.yaml
   - service.yaml
   - network-policy.yaml
   - statefulset.yaml
