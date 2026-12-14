@@ -52,7 +52,7 @@ sonarProperties:
   # and pod memory together before running larger analyses.
   sonar.web.javaOpts: "-Xms256m -Xmx512m"
   sonar.ce.javaOpts: "-Xms256m -Xmx512m"
-  sonar.search.javaOpts: "-Xms512m -Xmx1g"
+  sonar.search.javaOpts: "-Xms1g -Xmx1g"
   sonar.web.sso.enable: "true"
   sonar.web.sso.loginheader: X-Auth-Request-Preferred-Username
   sonar.web.sso.nameheader: X-Auth-Request-Preferred-Username
