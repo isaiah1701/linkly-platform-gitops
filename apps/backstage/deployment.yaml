@@ -16,6 +16,7 @@ spec:
         app.kubernetes.io/name: backstage
       annotations:
         linkly.depl0y.site/source-revision: c295cc8013dea4769864870db828c5965de2c0ef
+        linkly.depl0y.site/restart-key: postgres-createdb-grant-20261214
     spec:
       serviceAccountName: backstage
       securityContext:
