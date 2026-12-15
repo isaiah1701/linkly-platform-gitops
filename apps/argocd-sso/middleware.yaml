@@ -1,0 +1,24 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sso-forward-auth
+  namespace: argocd
+spec:
+  forwardAuth:
+    address: http://oauth2-proxy.backstage.svc.cluster.local:4180/oauth2/auth
+    authSigninURL: https://argocd.depl0y.site/oauth2/sign_in?rd=https%3A%2F%2Fargocd.depl0y.site%2F
+    trustForwardHeader: true
+    authResponseHeaders:
+      - X-Auth-Request-User
+      - X-Auth-Request-Email
+      - X-Auth-Request-Preferred-Username
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sso-auth
+  namespace: argocd
+spec:
+  chain:
+    middlewares:
+      - name: sso-forward-auth
