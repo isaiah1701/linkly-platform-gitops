@@ -43,7 +43,7 @@ spec:
             - --http-address=0.0.0.0:4180
             - --redirect-url=https://auth.depl0y.site/oauth2/callback
             - --email-domain=*
-            - --scope=user:email
+            - --scope=user:email read:org
             - --upstream=http://backstage.backstage.svc.cluster.local:7007/
             - --reverse-proxy=true
             - --trusted-proxy-ip=10.99.0.0/16
