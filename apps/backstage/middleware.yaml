@@ -6,7 +6,7 @@ metadata:
 spec:
   forwardAuth:
     address: http://oauth2-proxy.backstage.svc.cluster.local:4180/oauth2/auth
-    authSigninURL: https://auth.depl0y.site/oauth2/start?rd={url}
+    authSigninURL: https://auth.depl0y.site/oauth2/start?rd=https%3A%2F%2Fportal.depl0y.site%2F
     trustForwardHeader: true
     authResponseHeaders:
       - X-Auth-Request-User
