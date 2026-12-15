@@ -49,7 +49,6 @@ spec:
             - --trusted-proxy-ip=10.99.0.0/16
             - --set-xauthrequest=true
             - --pass-user-headers=true
-            - --skip-provider-button=true
             - --cookie-domain=.depl0y.site
             - --whitelist-domain=.depl0y.site
             - --cookie-secure=true
@@ -140,6 +139,33 @@ spec:
         paths:
           - path: /oauth2
             pathType: Prefix
+            backend:
+              service:
+                name: oauth2-proxy
+                port:
+                  number: 4180
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: auth-login-page
+  namespace: backstage
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.middlewares: backstage-auth-login-redirect@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [auth.depl0y.site]
+      secretName: oauth2-proxy-tls
+  rules:
+    - host: auth.depl0y.site
+      http:
+        paths:
+          - path: /
+            pathType: Exact
             backend:
               service:
                 name: oauth2-proxy

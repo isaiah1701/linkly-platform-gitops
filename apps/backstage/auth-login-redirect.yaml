@@ -1,0 +1,10 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: auth-login-redirect
+  namespace: backstage
+spec:
+  redirectRegex:
+    regex: ^https?://auth\.depl0y\.site/?$
+    replacement: https://auth.depl0y.site/oauth2/sign_in
+    permanent: false

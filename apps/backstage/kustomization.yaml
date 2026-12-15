@@ -4,6 +4,7 @@ resources:
   - secret-store.yaml
   - external-secret.yaml
   - middleware.yaml
+  - auth-login-redirect.yaml
   - network-policy.yaml
   - oauth2-proxy.yaml
   - serviceaccount.yaml
