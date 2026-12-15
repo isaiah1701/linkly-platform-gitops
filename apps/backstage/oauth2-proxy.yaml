@@ -32,10 +32,11 @@ spec:
             - --redirect-url=https://auth.depl0y.site/oauth2/callback
             - --email-domain=*
             - --scope=user:email
-            - --upstream=static://202
+            - --upstream=http://backstage.backstage.svc.cluster.local:7007/
             - --reverse-proxy=true
             - --trusted-proxy-ip=10.99.0.0/16
             - --set-xauthrequest=true
+            - --pass-user-headers=true
             - --skip-provider-button=true
             - --cookie-domain=.depl0y.site
             - --whitelist-domain=.depl0y.site
@@ -125,7 +126,7 @@ spec:
     - host: auth.depl0y.site
       http:
         paths:
-          - path: /
+          - path: /oauth2
             pathType: Prefix
             backend:
               service:

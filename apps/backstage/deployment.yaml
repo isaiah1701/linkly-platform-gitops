@@ -44,6 +44,8 @@ spec:
           env:
             - name: HOME
               value: /tmp
+            - name: AUTH_ENVIRONMENT
+              value: production
             - name: APP_BASE_URL
               value: https://portal.depl0y.site
             - name: BACKEND_BASE_URL
