@@ -15,7 +15,7 @@ spec:
       labels:
         app.kubernetes.io/name: backstage
       annotations:
-        linkly.depl0y.site/source-revision: c295cc8013dea4769864870db828c5965de2c0ef
+        linkly.depl0y.site/source-revision: 16d2d7aa972c866efccd623885a20b764f4daeda
         linkly.depl0y.site/restart-key: postgres-createdb-grant-20261214
     spec:
       serviceAccountName: backstage
@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: backstage
-          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage:c295cc8013dea4769864870db828c5965de2c0ef
+          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:eba38a286b742970dddc5d44fb6f440e3d35d87860eab704b1084d9a2c345cbf
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
