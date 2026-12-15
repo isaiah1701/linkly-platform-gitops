@@ -16,7 +16,7 @@ spec:
         app.kubernetes.io/name: backstage
       annotations:
         linkly.depl0y.site/source-revision: 16d2d7aa972c866efccd623885a20b764f4daeda
-        linkly.depl0y.site/restart-key: oauth-cookie-secret-20261215-2
+        linkly.depl0y.site/restart-key: oauth-cookie-secret-20261215-3
     spec:
       serviceAccountName: backstage
       securityContext:
