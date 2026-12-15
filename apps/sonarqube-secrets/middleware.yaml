@@ -6,6 +6,7 @@ metadata:
 spec:
   forwardAuth:
     address: http://oauth2-proxy.backstage.svc.cluster.local:4180/oauth2/auth
+    authSigninURL: https://auth.depl0y.site/oauth2/start?rd={url}
     trustForwardHeader: true
     authResponseHeaders:
       - X-Auth-Request-User
@@ -15,36 +16,9 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: sso-login-redirect
-  namespace: sonarqube
-spec:
-  errors:
-    status:
-      - "401-403"
-    service:
-      name: oauth2-proxy
-      port: 4180
-    query: /oauth2/start?rd={url}
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
   name: sso-auth
   namespace: sonarqube
 spec:
   chain:
     middlewares:
-      - name: sso-login-redirect
       - name: sso-forward-auth
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: oauth2-proxy
-  namespace: sonarqube
-spec:
-  type: ExternalName
-  externalName: oauth2-proxy.backstage.svc.cluster.local
-  ports:
-    - name: http
-      port: 4180
