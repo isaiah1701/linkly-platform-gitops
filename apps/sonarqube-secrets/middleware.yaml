@@ -23,7 +23,6 @@ spec:
       - "401-403"
     service:
       name: oauth2-proxy
-      namespace: backstage
       port: 4180
     query: /oauth2/sign_in?rd={url}
 ---
@@ -37,3 +36,15 @@ spec:
     middlewares:
       - name: sso-login-redirect
       - name: sso-forward-auth
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oauth2-proxy
+  namespace: sonarqube
+spec:
+  type: ExternalName
+  externalName: oauth2-proxy.backstage.svc.cluster.local
+  ports:
+    - name: http
+      port: 4180
