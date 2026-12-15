@@ -17,6 +17,7 @@ ingress:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.middlewares: sonarqube-sso-auth@kubernetescrd
   tls:
     - hosts:
         - sonarqube.depl0y.site
@@ -45,19 +46,18 @@ networkPolicy:
       matchLabels:
         kubernetes.io/metadata.name: traefik
 
-sonarSecretProperties: sonarqube-github-auth
-
 sonarProperties:
   sonar.core.serverBaseURL: https://sonarqube.depl0y.site
-  sonar.auth.github.enabled: "true"
-  sonar.auth.github.allowUsersToSignUp: "true"
-  sonar.auth.github.organizations: prod-simulation-alpha
   # Keep the single-node Community instance within the existing three-node
   # t3.medium cluster. This is for the small project workload; raise the heaps
   # and pod memory together before running larger analyses.
   sonar.web.javaOpts: "-Xms256m -Xmx512m"
   sonar.ce.javaOpts: "-Xms256m -Xmx512m"
   sonar.search.javaOpts: "-Xms1g -Xmx1g"
+  sonar.web.sso.enable: "true"
+  sonar.web.sso.loginheader: X-Auth-Request-Preferred-Username
+  sonar.web.sso.nameheader: X-Auth-Request-Preferred-Username
+  sonar.web.sso.emailheader: X-Auth-Request-Email
 
 resources:
   requests:

@@ -3,10 +3,10 @@ kind: Kustomization
 resources:
   - secret-store.yaml
   - external-secret.yaml
-  - middleware.yaml
   - auth-login-redirect.yaml
   - network-policy.yaml
   - oauth2-proxy.yaml
+  - auth-app-routes.yaml
   - serviceaccount.yaml
   - service.yaml
   - deployment.yaml
