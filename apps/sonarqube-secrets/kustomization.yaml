@@ -3,5 +3,5 @@ kind: Kustomization
 resources:
   - secret-store.yaml
   - external-secret.yaml
-  - middleware.yaml
   - ci-ingress.yaml
+  - github-auth-secret.yaml
