@@ -7,7 +7,6 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: backstage-sso-auth@kubernetescrd
 spec:
   ingressClassName: traefik
   tls:
@@ -21,6 +20,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: backstage
+                name: oauth2-proxy
                 port:
-                  number: 7007
+                  number: 4180

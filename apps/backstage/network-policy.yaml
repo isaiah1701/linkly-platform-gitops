@@ -12,7 +12,10 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: traefik
+              kubernetes.io/metadata.name: backstage
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: oauth2-proxy
       ports:
         - protocol: TCP
           port: 7007
