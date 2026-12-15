@@ -17,7 +17,7 @@ ingress:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: sonarqube-sso-auth@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: sso-forward-auth@kubernetescrd
   tls:
     - hosts:
         - sonarqube.depl0y.site
