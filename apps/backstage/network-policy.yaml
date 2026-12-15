@@ -10,9 +10,9 @@ spec:
   policyTypes: [Ingress]
   ingress:
     - from:
-        - namespaceSelector:
+        - podSelector:
             matchLabels:
-              kubernetes.io/metadata.name: traefik
+              app.kubernetes.io/name: oauth2-proxy
       ports:
         - protocol: TCP
           port: 7007

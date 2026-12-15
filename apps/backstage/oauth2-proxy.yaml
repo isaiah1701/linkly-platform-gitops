@@ -49,6 +49,8 @@ spec:
             - --trusted-proxy-ip=10.99.0.0/16
             - --set-xauthrequest=true
             - --pass-user-headers=true
+            - --banner=LINKLY DEVELOPER PLATFORM | Your engineering work, connected.
+            - --footer=Secure sign-in powered by GitHub.
             - --cookie-domain=.depl0y.site
             - --whitelist-domain=.depl0y.site
             - --cookie-secure=true

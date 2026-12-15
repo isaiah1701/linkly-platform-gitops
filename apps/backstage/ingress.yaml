@@ -20,6 +20,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: backstage
+                name: oauth2-proxy
                 port:
-                  number: 7007
+                  number: 4180

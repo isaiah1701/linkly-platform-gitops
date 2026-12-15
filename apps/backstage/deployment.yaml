@@ -15,7 +15,7 @@ spec:
       labels:
         app.kubernetes.io/name: backstage
       annotations:
-        linkly.depl0y.site/source-revision: 2e6c37c1227812296c91135d69b851edb359acc7
+        linkly.depl0y.site/source-revision: fba599c0615ba1ee361e307a015c10ae3bf8055b
         linkly.depl0y.site/restart-key: oauth-cookie-secret-20261215-3
     spec:
       serviceAccountName: backstage
@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: backstage
-          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:2b37bdc502cffa7123ba5a7da9f9e1cd3fac66739a7ef250fe4342c625bd7a6f
+          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:ba9756a78dbf7a266dcf19b403b6f770d9e496b2f7eb63a34de443064e1de540
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
