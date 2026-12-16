@@ -49,12 +49,12 @@ spec:
             - name: GITHUB_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: linkly-github-sso
+                  name: linkly-native-github-sso
                   key: client-id
             - name: GITHUB_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: linkly-github-sso
+                  name: linkly-native-github-sso
                   key: client-secret
             - name: APP_BASE_URL
               value: https://portal.depl0y.site
