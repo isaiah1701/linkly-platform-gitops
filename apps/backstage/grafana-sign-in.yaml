@@ -1,0 +1,36 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: grafana-sign-in
+  namespace: backstage
+spec:
+  forwardAuth:
+    address: http://oauth2-proxy.backstage.svc.cluster.local:4180/oauth2/auth
+    authSigninURL: https://grafana.depl0y.site/oauth2/sign_in?rd=https%3A%2F%2Fgrafana.depl0y.site%2F
+    trustForwardHeader: false
+    authResponseHeaders:
+      - X-Auth-Request-User
+      - X-Auth-Request-Email
+      - X-Auth-Request-Preferred-Username
+---
+# Serve the homepage through the same gate and upstream while the monitoring
+# Helm release still has the older direct-to-GitHub redirect.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: grafana-landing
+  namespace: backstage
+spec:
+  entryPoints: [websecure]
+  routes:
+    - kind: Rule
+      match: Host(`grafana.depl0y.site`) && Path(`/`)
+      priority: 1000
+      middlewares:
+        - name: grafana-sign-in
+      services:
+        - name: prometheus-grafana
+          namespace: monitoring
+          port: 80
+  tls:
+    secretName: app-local-github-sign-in-tls
