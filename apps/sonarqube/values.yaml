@@ -55,9 +55,9 @@ sonarProperties:
   sonar.ce.javaOpts: "-Xms256m -Xmx512m"
   sonar.search.javaOpts: "-Xms1g -Xmx1g"
   sonar.web.sso.enable: "true"
-  sonar.web.sso.loginheader: X-Auth-Request-Preferred-Username
-  sonar.web.sso.nameheader: X-Auth-Request-Preferred-Username
-  sonar.web.sso.emailheader: X-Auth-Request-Email
+  sonar.web.sso.loginHeader: X-Auth-Request-User
+  sonar.web.sso.nameHeader: X-Auth-Request-User
+  sonar.web.sso.emailHeader: X-Auth-Request-Email
 
 resources:
   requests:
