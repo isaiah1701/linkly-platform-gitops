@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: backstage
-          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:ce37f3c032cacb23043de89ab2ba3c9482964838fe99a5c64de6028120415d7d
+          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:cd86ce1edc868defdc37f85f0a0e41e79637c95e912b153ececbe38a100876f3
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
