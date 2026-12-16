@@ -11,20 +11,9 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - argocd.depl0y.site
         - sonarqube.depl0y.site
       secretName: app-local-github-sign-in-tls
   rules:
-    - host: argocd.depl0y.site
-      http:
-        paths:
-          - path: /oauth2
-            pathType: Prefix
-            backend:
-              service:
-                name: oauth2-proxy
-                port:
-                  number: 4180
     - host: sonarqube.depl0y.site
       http:
         paths:
