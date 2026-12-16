@@ -17,7 +17,6 @@ ingress:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: sonarqube-sso-forward-auth@kubernetescrd
   tls:
     - hosts:
         - sonarqube.depl0y.site
@@ -54,10 +53,7 @@ sonarProperties:
   sonar.web.javaOpts: "-Xms256m -Xmx512m"
   sonar.ce.javaOpts: "-Xms256m -Xmx512m"
   sonar.search.javaOpts: "-Xms1g -Xmx1g"
-  sonar.web.sso.enable: "true"
-  sonar.web.sso.loginHeader: X-Auth-Request-User
-  sonar.web.sso.nameHeader: X-Auth-Request-User
-  sonar.web.sso.emailHeader: X-Auth-Request-Email
+  sonar.forceAuthentication: "true"
 
 resources:
   requests:
