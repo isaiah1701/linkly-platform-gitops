@@ -23,3 +23,41 @@ spec:
                 name: oauth2-proxy
                 port:
                   number: 4180
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: portal-sign-in
+  namespace: backstage
+spec:
+  forwardAuth:
+    address: http://oauth2-proxy.backstage.svc.cluster.local:4180/oauth2/auth
+    authSigninURL: https://portal.depl0y.site/oauth2/sign_in?rd=https%3A%2F%2Fportal.depl0y.site%2F
+    trustForwardHeader: false
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: backstage-landing
+  namespace: backstage
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.priority: "1000"
+    traefik.ingress.kubernetes.io/router.middlewares: backstage-portal-sign-in@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [portal.depl0y.site]
+      secretName: backstage-tls
+  rules:
+    - host: portal.depl0y.site
+      http:
+        paths:
+          - path: /
+            pathType: Exact
+            backend:
+              service:
+                name: oauth2-proxy
+                port:
+                  number: 4180
