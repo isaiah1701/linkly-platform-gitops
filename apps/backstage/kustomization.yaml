@@ -7,7 +7,6 @@ resources:
   - network-policy.yaml
   - oauth2-proxy.yaml
   - auth-app-routes.yaml
-  - grafana-sign-in.yaml
   - serviceaccount.yaml
   - service.yaml
   - deployment.yaml
