@@ -15,7 +15,7 @@ spec:
       labels:
         app.kubernetes.io/name: backstage
       annotations:
-        linkly.depl0y.site/source-revision: b64ed40e1fc6a6e365e41c788418db15a96160e0
+        linkly.depl0y.site/source-revision: 07149c6d32dfa1e1c9f0847b51283d5dd15c271b
         linkly.depl0y.site/restart-key: oauth-cookie-secret-20261215-3
     spec:
       serviceAccountName: backstage
@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: backstage
-          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:cd86ce1edc868defdc37f85f0a0e41e79637c95e912b153ececbe38a100876f3
+          image: 655916164714.dkr.ecr.eu-west-2.amazonaws.com/platform-backstage@sha256:475af517b634e1e4c77c2cf25b83d95d3d5864d172b9d78b0057978e340497dc
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -49,13 +49,19 @@ spec:
             - name: GITHUB_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: linkly-github-sso
+                  name: linkly-native-github-sso
                   key: client-id
             - name: GITHUB_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: linkly-github-sso
+                  name: linkly-native-github-sso
                   key: client-secret
+            - name: GITHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: backstage-github-token
+                  key: token
+                  optional: true
             - name: APP_BASE_URL
               value: https://portal.depl0y.site
             - name: BACKEND_BASE_URL
